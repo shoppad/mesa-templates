@@ -28,7 +28,7 @@
                 "type": "loop",
                 "entity": "count",
                 "name": "Number of matches",
-                "version": "v2",
+                "version": "v3",
                 "key": "loop",
                 "operation_id": "loop_count",
                 "metadata": {
@@ -36,10 +36,17 @@
                     "filter": {
                         "a": "{{shopify.line_items[].name}}",
                         "comparison": "contains",
-                        "b": "{{ template | label: 'Which specific product would you like to verify is in the order?', description: 'Enter the product name exactly as it appears on your Shopify store.', tokens: false, placeholder: 'Enter the product title' }}"
+                        "b": "Test Product",
+                        "additional": [
+                            {
+                                "operator": "and",
+                                "comparison": "equals"
+                            }
+                        ]
                     }
                 },
                 "local_fields": [],
+                "selected_fields": ["filter"],
                 "on_error": "default",
                 "weight": 0
             },
@@ -49,12 +56,20 @@
                 "type": "filter",
                 "name": "Filter",
                 "key": "filter",
+                "operation_id": "filter",
                 "metadata": {
                     "a": "{{loop.count}}",
                     "comparison": "greater than equal",
-                    "b": "1"
+                    "b": "1",
+                    "additional": [
+                        {
+                            "operator": "and",
+                            "comparison": "equals"
+                        }
+                    ]
                 },
                 "local_fields": [],
+                "selected_fields": [],
                 "on_error": "default",
                 "weight": 1
             },
