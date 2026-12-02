@@ -33,26 +33,25 @@
                 "schema": 4,
                 "trigger_type": "output",
                 "type": "ai",
-                "entity": "generate",
+                "entity": "prompt",
                 "action": "create",
-                "name": "Generate Text",
-                "version": "v2",
+                "name": "Prompt",
+                "version": "v3",
                 "key": "ai",
-                "operation_id": "post-generate",
+                "operation_id": "post-prompt",
                 "metadata": {
-                    "api_endpoint": "post \/generate",
-                    "temperature": "1",
+                    "api_endpoint": "post \/prompt",
                     "body": {
                         "role": "user",
-                        "content": "I'd like to know whether this customer is male or female based on their name: {{shopify.first_name}} {{shopify.last_name}}\n\nRespond with a one word answer to be one of the following: Uncertain, Male, Female "
+                        "content": "I'd like to know whether this customer is male or female based on their name: {{shopify.first_name}} {{shopify.last_name}}\n\nRespond with a one word answer to be one of the following: Uncertain, Male, Female ",
+                        "format": "auto",
+                        "web_search": false
                     }
                 },
                 "local_fields": [],
                 "selected_fields": [
-                    "temperature",
                     "body",
-                    "body.role",
-                    "body.content"
+                    "body.format"
                 ],
                 "on_error": "default",
                 "weight": 0
