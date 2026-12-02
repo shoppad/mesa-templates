@@ -10,13 +10,20 @@
                 "schema": 3,
                 "trigger_type": "input",
                 "type": "shopify",
-                "version": "v2",
                 "entity": "customer",
                 "action": "updated",
                 "name": "Customer Created or Updated",
+                "version": "v2",
                 "key": "shopify",
                 "operation_id": "customers_update",
-                "metadata": [],
+                "metadata": {
+                    "frequency": "every",
+                    "includeFields": []
+                },
+                "local_fields": [],
+                "selected_fields": [
+                    "frequency"
+                ],
                 "on_error": "default",
                 "weight": 0
             }
