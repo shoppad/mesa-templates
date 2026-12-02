@@ -55,18 +55,23 @@
                 "weight": 1
             },
             {
-                "schema": 4,
+                "schema": 5,
                 "trigger_type": "output",
                 "type": "email",
-                "version": "v1",
-                "name": "Email",
+                "name": "Send Email",
+                "version": "v2",
                 "key": "email",
+                "operation_id": "\/send-email",
                 "metadata": {
-                    "to": "{{tracktor_order.order_email}}",
-                    "subject": "Order {{tracktor_order.order_name}} is on your way!",
-                    "message": "Hello {{tracktor_order.customer_first_name}}!\n\nThanks for your patience as your order is on its way to you!\n\n- {{shopify.name}}"
+                    "api_endpoint": "post \/send-email",
+                    "body": {
+                        "to": "{{tracktor_order.order_email}}",
+                        "subject": "Order {{tracktor_order.order_name}} is on your way!",
+                        "message": "<p>Hello {{tracktor_order.customer_first_name}}!<\/p><p>Thanks for your patience as your order is on its way to you!<\/p><p>- {{shopify.name}}<\/p><p><\/p>"
+                    }
                 },
                 "local_fields": [],
+                "selected_fields": ["body"],
                 "on_error": "default",
                 "weight": 2
             }
