@@ -28,47 +28,6 @@
         ],
         "outputs": [
             {
-                "schema": 3,
-                "trigger_type": "output",
-                "type": "shopify",
-                "entity": "graphql",
-                "action": "create",
-                "name": "Get Fulfillment Orders",
-                "version": "v2",
-                "key": "shopify_2",
-                "operation_id": "graphqlQuery",
-                "metadata": {
-                    "api_endpoint": "post /graphql/graphql/query",
-                    "body": {
-                        "query": "query OrderFulfillmentOrders($id: ID!) {\n  order(id: $id) {\n    fulfillmentOrders(first: 20, query: \"status:open OR status:in_progress\") {\n      nodes {\n        id\n        lineItems(first: 100) {\n          nodes {\n            id\n            remainingQuantity\n            requiresShipping\n            sku\n            lineItem {\n              id\n            }\n          }\n        }\n      }\n    }\n  }\n}",
-                        "variables": "{\"id\": \"gid://shopify/Order/{{shopify.id}}\"}"
-                    }
-                },
-                "local_fields": [],
-                "selected_fields": [
-                    "query",
-                    "variables",
-                    "body",
-                    "body.query",
-                    "body.variables"
-                ],
-                "on_error": "default",
-                "weight": 0
-            },
-            {
-                "schema": 2,
-                "trigger_type": "output",
-                "type": "custom",
-                "name": "List Fulfillment Order Line Items",
-                "key": "custom",
-                "metadata": {
-                    "script": "custom.js"
-                },
-                "local_fields": [],
-                "on_error": "default",
-                "weight": 1
-            },
-            {
                 "schema": 5.1,
                 "trigger_type": "output",
                 "type": "loop",
@@ -78,15 +37,9 @@
                 "key": "loop",
                 "operation_id": "loop_loop",
                 "metadata": {
-                    "key": "{{custom.line_items[]}}",
+                    "key": "{{shopify.line_items[]}}",
                     "filter": {
-                        "comparison": "equals",
-                        "additional": [
-                            {
-                                "operator": "and",
-                                "comparison": "equals"
-                            }
-                        ]
+                        "comparison": "equals"
                     }
                 },
                 "local_fields": [],
@@ -98,7 +51,7 @@
                     "filter.b"
                 ],
                 "on_error": "default",
-                "weight": 2
+                "weight": 0
             },
             {
                 "schema": 4.1,
@@ -115,7 +68,8 @@
                     "additional": [
                         {
                             "operator": "and",
-                            "comparison": "equals"
+                            "a": "{{loop.fulfillment_status}}",
+                            "comparison": "is empty"
                         }
                     ]
                 },
@@ -131,23 +85,24 @@
                     "additional[].b"
                 ],
                 "on_error": "default",
-                "weight": 3
+                "weight": 1
             },
             {
                 "schema": 3.1,
                 "trigger_type": "output",
                 "type": "shopify",
-                "entity": "fulfillment",
+                "entity": "order",
                 "action": "create",
                 "name": "Create Order Fulfillment",
                 "version": "v2",
                 "key": "shopify_1",
-                "operation_id": "fulfillmentCreate",
+                "operation_id": "post_mesa_orders_order_id_fulfillments",
                 "metadata": {
-                    "api_endpoint": "post /graphql/fulfillment/create",
+                    "api_endpoint": "post /graphql/order/fulfillmentCreate",
                     "body": {
-                        "fulfillmentOrderId": "{{loop.fulfillment_order_id}}",
-                        "fulfillmentOrderLineItems": [
+                        "id": "{{shopify.id}}",
+                        "locationId": "{{ template | label: 'The location you want to use for fulfillment' }}",
+                        "lineItems": [
                             {
                                 "id": "{{loop.id}}",
                                 "quantity": "{{loop.quantity}}"
@@ -158,16 +113,18 @@
                 },
                 "local_fields": [],
                 "selected_fields": [
-                    "fulfillmentOrderId",
-                    "fulfillmentOrderLineItems",
+                    "id",
+                    "locationId",
+                    "lineItems",
                     "body",
-                    "body.fulfillmentOrderId",
-                    "body.fulfillmentOrderLineItems",
-                    "body.fulfillmentOrderLineItems[].id",
-                    "body.fulfillmentOrderLineItems[].quantity"
+                    "body.id",
+                    "body.locationId",
+                    "body.lineItems",
+                    "body.lineItems[].id",
+                    "body.lineItems[].quantity"
                 ],
                 "on_error": "default",
-                "weight": 4
+                "weight": 2
             },
             {
                 "schema": 5.1,
@@ -185,7 +142,7 @@
                 "local_fields": [],
                 "selected_fields": [],
                 "on_error": "default",
-                "weight": 5
+                "weight": 3
             }
         ]
     }
