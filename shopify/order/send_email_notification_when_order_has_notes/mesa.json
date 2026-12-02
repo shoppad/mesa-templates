@@ -65,19 +65,23 @@
                 "weight": 1
             },
             {
-                "schema": 2,
+                "schema": 5,
                 "trigger_type": "output",
                 "type": "email",
-                "version": "v1",
-                "is_premium": true,
-                "name": "Email",
+                "name": "Send Email",
+                "version": "v2",
                 "key": "email",
+                "operation_id": "\/send-email",
                 "metadata": {
-                    "to": "{{ template | label: 'Who should receive this email?', description: 'Enter the email address where we should send these notifications.', default: '' }}",
-                    "subject": "Order {{shopify_order.name}} created with notes",
-                    "message": "Hello {{shopify_shop.shopOwnerName}}\n\n{{shopify_order.customer.first_name}} {{shopify_order.customer.last_name}} placed a new order with your store.\n\nNotes have been included in the order. They are the following:\n\n{{shopify_order.note}}\n\nView Order {{shopify_order.name}}: https://{{shopify_shop.primaryDomain.host}}/admin/orders/{{shopify_order.id}}"
+                    "api_endpoint": "post \/send-email",
+                    "body": {
+                        "to": "{{ template | label: 'Who should receive this email?', description: 'Enter the email address where we should send these notifications.', default: '' }}",
+                        "subject": "Order {{shopify_order.name}} created with notes",
+                        "message": "<p>Hello {{shopify_shop.shopOwnerName}},<\/p><p>{{shopify_order.customer.first_name}} {{shopify_order.customer.last_name}} placed a new order with your store.<\/p><p>Notes have been included in the order. They are the following:<\/p><p>{{shopify_order.note}}<\/p><p>View Order {{shopify_order.name}}: https:\/\/{{shopify_shop.primaryDomain.host}}\/admin\/orders\/{{shopify_order.id}}<\/p>"
+                    }
                 },
                 "local_fields": [],
+                "selected_fields": ["body"],
                 "on_error": "default",
                 "weight": 2
             }
