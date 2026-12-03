@@ -1,6 +1,6 @@
 {
     "key": "tracktor/fulfillment/email_when_package_takes_too_long",
-    "name": "Send Email Notifications for Delayed Deliveries to Keep Customers Informed",
+    "name": "Send Email Notifications for Delayed Deliveries",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,

@@ -1,6 +1,6 @@
 {
     "key": "infiniteoptions/order/add_line_items_to_airtable",
-    "name": "Automatically Add Infinite Options Product Details to Airtable",
+    "name": "Add Infinite Options Product Details to Airtable",
     "version": "1.0.0",
     "enabled": false,
     "setup": {
@@ -139,9 +139,7 @@
                     "key": "{{infiniteoptions_order.line_items[]}}"
                 },
                 "local_fields": [],
-                "selected_fields": [
-                    "key"
-                ],
+                "selected_fields": ["key"],
                 "on_error": "default",
                 "weight": 1
             },

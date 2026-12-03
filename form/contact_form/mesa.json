@@ -1,6 +1,6 @@
 {
     "key": "form/contact_form",
-    "name": "Automatically Send Contact Form Submissions to Email and Slack",
+    "name": "Send Contact Form Submissions to Email and Slack",
     "version": "1.0.0",
     "enabled": false,
     "setup": false,

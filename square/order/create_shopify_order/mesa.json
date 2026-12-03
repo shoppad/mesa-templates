@@ -1,6 +1,6 @@
 {
     "key": "square/order/create_shopify_order",
-    "name": "Automatically Create Shopify Orders from Square Orders",
+    "name": "Create Shopify Orders from New Square Orders",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,

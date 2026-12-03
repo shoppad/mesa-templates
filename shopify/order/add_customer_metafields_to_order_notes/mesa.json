@@ -1,6 +1,6 @@
 {
     "key": "shopify/order/add_customer_metafields_to_order_notes",
-    "name": "Add customer metafields to Shopify order notes",
+    "name": "Add Customer Metafields to Shopify Order Notes",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,

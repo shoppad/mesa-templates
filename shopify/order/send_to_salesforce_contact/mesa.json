@@ -1,6 +1,6 @@
 {
     "key": "shopify/order/send_to_salesforce_contact",
-    "name": "Add Shopify Customers to Salesforce Contacts on Order Creation",
+    "name": "Create Salesforce Contacts From New Shopify Orders",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,

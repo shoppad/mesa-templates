@@ -1,6 +1,6 @@
 {
     "key": "infiniteoptions/order/send_discord_invite_via_email",
-    "name": "Send Discord Invitation for Purchases of Infinite Options Products",
+    "name": "Send Discord Invitation for Custom Product Orders",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,
@@ -60,11 +60,7 @@
                     }
                 },
                 "local_fields": [],
-                "selected_fields": [
-                    "id",
-                    "body",
-                    "body.id"
-                ],
+                "selected_fields": ["id", "body", "body.id"],
                 "on_error": "default",
                 "weight": 1
             },

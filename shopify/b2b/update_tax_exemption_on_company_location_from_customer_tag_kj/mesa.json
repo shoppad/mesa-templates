@@ -1,9 +1,7 @@
 {
     "key": "shopify/b2b/update_tax_exemption_on_company_location_from_customer_tag_kj",
-    "name": "Update Tax Exempt Status On Company Location From Customer Tag",
+    "name": "Update Tax-Exempt Status on Company Locations Using Shopify Customer Tags",
     "version": "1.0.0",
-    "description": "",
-    "seconds": 135,
     "enabled": false,
     "setup": true,
     "config": {
@@ -22,9 +20,7 @@
                     "includeFields": "id,tags"
                 },
                 "local_fields": [],
-                "selected_fields": [
-                    "includeFields"
-                ],
+                "selected_fields": ["includeFields"],
                 "on_error": "default",
                 "weight": 0
             }

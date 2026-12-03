@@ -1,6 +1,6 @@
 {
     "key": "recharge/order/add_free_product_to_first_subscription_order",
-    "name": "Add a free product to a customer's first Recharge order",
+    "name": "Add a Free Product to First-Time Recharge Subscription Orders",
     "version": "1.0.0",
     "seconds": 120,
     "enabled": false,

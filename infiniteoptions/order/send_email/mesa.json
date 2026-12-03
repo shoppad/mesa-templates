@@ -1,6 +1,6 @@
 {
     "key": "infiniteoptions/order/send_email",
-    "name": "Get Notified by Email When a Product with Options is Purchased",
+    "name": "Get Email Notifications When Products with Custom Options are Purchased",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,
