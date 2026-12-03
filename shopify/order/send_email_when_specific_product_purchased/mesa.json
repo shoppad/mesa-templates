@@ -1,6 +1,6 @@
 {
     "key": "shopify/order/send_email_when_specific_product_purchased",
-    "name": "Send an email when a specific product is purchased",
+    "name": "Send a Email When a Specific Product is Purchased on Shopify",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,

@@ -1,6 +1,6 @@
 {
     "key": "shopify/customer/send_to_hubspot_contact",
-    "name": "Automatically Sync Shopify Customers to HubSpot Contacts",
+    "name": "Create HubSpot Contacts From New Shopify Customers",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,
