@@ -36,9 +36,9 @@
         "name": "Generate Product Title",
         "version": "v3",
         "key": "ai",
-        "operation_id": "post-prompt-product-title",
+        "operation_id": "post-prompt",
         "metadata": {
-          "api_endpoint": "post /prompt/product-title",
+          "api_endpoint": "post /prompt",
           "temperature": "1",
           "body": {
             "role": "user",

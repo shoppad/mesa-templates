@@ -35,7 +35,9 @@
                     "api_endpoint": "post /graphql/orderTags/add",
                     "body": {
                         "id": "{{shopify-pos.id}}",
-                        "tags": "{{ template | label: 'What tag will be added to POS orders?', default: 'POS', type: 'string', tokens: false }}"
+                        "tags": [
+                            "{{ template | label: 'What tag will be added to POS orders?', default: 'POS', type: 'string', tokens: false }}"
+                        ]
                     }
                 },
                 "local_fields": [],

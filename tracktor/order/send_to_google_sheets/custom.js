@@ -19,11 +19,11 @@ module.exports = new (class {
     // Get Shopify order
     let shopifyOrder = vars.shopify;
 
-    // Looping through each fulfillment item
-    shopifyOrder.line_items.forEach(item => {
-      // Checking if fulfillment is fulfilled and requires shipping
+    // Looping through each line item
+    shopifyOrder.lineItems.forEach(item => {
+      // Checking if the line item still has units to ship
       Mesa.log.info("item", item);
-      if (item.fulfillment_status == null && item.requires_shipping == true) {
+      if (item.unfulfilledQuantity > 0 && item.requiresShipping == true) {
         // If so, set variable to false
         Mesa.log.info("false");
         isReadyToSendOrder = false;

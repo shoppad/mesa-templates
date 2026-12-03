@@ -103,18 +103,23 @@
                 "weight": 3
             },
             {
-                "schema": 4,
+                "schema": 5,
                 "trigger_type": "output",
                 "type": "email",
-                "version": "v1",
                 "name": "Send Email",
+                "version": "v2",
                 "key": "email",
+                "operation_id": "/send-email",
                 "metadata": {
-                    "to": "{{infiniteoptions.order.email}}",
-                    "subject": "Welcome to our Discord community! - Discord Invite",
-                    "message": "Hey {{shopify_1.firstName}},\n\nHere is your discord invite: https://discord.gg/{{discord.code}}\n\nThanks!\n-{{shopify.name}}"
+                    "api_endpoint": "post /send-email",
+                    "body": {
+                        "to": "{{infiniteoptions.order.email}}",
+                        "subject": "Welcome to our Discord community! - Discord Invite",
+                        "message": "<p>Hey {{shopify_1.firstName}},</p><p>Here is your Discord invite: <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"text-blue-600 underline\" href=\"https://discord.gg/{{discord.code}}\">https://discord.gg/{{discord.code}}</a></p><p>Thanks!<br>{{shopify.name}}</p>"
+                    }
                 },
                 "local_fields": [],
+                "selected_fields": [],
                 "on_error": "default",
                 "weight": 4
             },

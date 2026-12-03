@@ -107,7 +107,9 @@
                     "api_endpoint": "post /graphql/orderTags/add",
                     "body": {
                         "id": "{{shopify.id}}",
-                        "tags": "{{ template | label: 'What tag should MESA add to the order if it''s still unfulfilled?', description: 'This tag helps you identify orders that haven''t been fulfilled after the waiting period. (Default: Unfulfilled).', default: 'Unfulfilled', tokens: false }}"
+                        "tags": [
+                            "{{ template | label: 'What tag should MESA add to the order if it''s still unfulfilled?', description: 'This tag helps you identify orders that haven''t been fulfilled after the waiting period. (Default: Unfulfilled).', default: 'Unfulfilled', type: 'string', tokens: false }}"
+                        ]
                     }
                 },
                 "local_fields": [],

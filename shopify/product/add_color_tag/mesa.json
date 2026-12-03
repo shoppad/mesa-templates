@@ -2,15 +2,7 @@
     "key": "shopify/product/add_color_tag",
     "name": "Add a color tag to a product",
     "version": "2.0.0",
-    "description": "Color coding has never been easier! This template adds color tags directly to your Shopify product information each time the product is created or updated. Easily classify and sort your products through this popular organization method.",
-    "video": "",
-    "tags": [],
-    "source": "",
-    "destination": "",
-    "seconds": 60,
     "enabled": false,
-    "logging": true,
-    "debug": false,
     "setup": true,
     "config": {
         "inputs": [

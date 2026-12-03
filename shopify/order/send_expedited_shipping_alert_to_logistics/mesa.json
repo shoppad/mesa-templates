@@ -66,18 +66,23 @@
                 "weight": 1
             },
             {
-                "schema": 4,
+                "schema": 5,
                 "trigger_type": "output",
                 "type": "email",
-                "version": "v1",
                 "name": "Send Email",
+                "version": "v2",
                 "key": "email",
+                "operation_id": "/send-email",
                 "metadata": {
-                    "to": "{{ template | label: 'What email address should receive this notification?', description: '', default: '', type: 'string', tokens: false, placeholder: '' }}",
-                    "subject": "New {{shopify.shipping_lines[0].title}} order received: {{shopify.name}}",
-                    "message": "Order {{shopify.name}} selected expedited shipping at checkout. The order is being shipped to {{shopify.shipping_address.city}}, {{shopify.shipping_address.province}} {{shopify.shipping_address.country}}.\n\nView the order: https://admin.shopify.com/store/{{shopify_1.primaryDomain.host | replace: \".myshopify.com\", \"\"}}/orders/{{shopify.id}}"
+                    "api_endpoint": "post /send-email",
+                    "body": {
+                        "to": "{{ template | label: 'What email address should receive this notification?', type: 'string', tokens: false }}",
+                        "subject": "New {{shopify.shipping_lines[0].title}} order received: {{shopify.name}}",
+                        "message": "<p>Order {{shopify.name}} selected expedited shipping at checkout. The order is being shipped to {{shopify.shipping_address.city}}, {{shopify.shipping_address.province}} {{shopify.shipping_address.country}}.</p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"text-blue-600 underline\" href=\"https://admin.shopify.com/store/{{shopify_1.myshopifyDomain | replace: &quot;.myshopify.com&quot;, &quot;&quot;}}/orders/{{shopify.id}}\">View the order</a></p>"
+                    }
                 },
                 "local_fields": [],
+                "selected_fields": [],
                 "on_error": "default",
                 "weight": 2
             },
@@ -95,7 +100,9 @@
                     "api_endpoint": "post /graphql/orderTags/add",
                     "body": {
                         "id": "{{shopify.id}}",
-                        "tags": "{{ template | label: 'What tag would you like to add to the order?', description: '', default: 'Expedited shipping', type: 'string', tokens: false, placeholder: '' }}"
+                        "tags": [
+                            "{{ template | label: 'What tag would you like to add to the order?', default: 'Expedited shipping', type: 'string', tokens: false }}"
+                        ]
                     }
                 },
                 "local_fields": [],

@@ -40,6 +40,7 @@
                 "metadata": {
                     "api_endpoint": "get /graphql/customers",
                     "body": {
+                        "email": "{{typeform.answers.field_email.value}}",
                         "limit": "1"
                     }
                 },
@@ -159,6 +160,7 @@
                 "metadata": {
                     "api_endpoint": "post /graphql/customer/create",
                     "body": {
+                        "email": "{{typeform.answers.field_email.value}}",
                         "tags": "{{ template | label: 'Enter the tags you want to add to a newly created customer.', description: 'Separate tags with commas.' }}"
                     },
                     "trigger_parent_key": "paths_2"

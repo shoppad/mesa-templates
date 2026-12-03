@@ -33,19 +33,21 @@
                 "schema": 4,
                 "trigger_type": "output",
                 "type": "slack",
+                "entity": "message",
+                "action": "create",
                 "name": "Send Message",
-                "version": "v2",
+                "version": "v3",
                 "key": "slack",
                 "operation_id": "slack",
                 "metadata": {
-                    "channel": "{{ template | label: 'Which Slack channel should the message be sent to?', description: 'Invite the MESA Slack app by typing @MESA and clicking the Invite button before selecting your channel. Private channels may not appear until you invite the MESA Slack app.', tokens: false }}",
-                    "message": "*New Order*\nOrder Number: {{shopify.name}}\nCustomer: {{shopify.customer.first_name}} {{shopify.customer.last_name}}\n\n*Products*\n{% for product in shopify.line_items %}\nProduct: {{product.title}}\n Qty: {{product.quantity}}\n Price: {{product.price}}\n{% for property in product.properties %}\n  {{ property.name }}: {{property.value}}\n{% endfor %}\n {% endfor %}"
+                    "api_endpoint": "post /api/chat.postMessage",
+                    "body": {
+                        "channel": "{{ template | label: 'Which Slack channel should the message be sent to?', description: 'Invite the MESA Slack app by typing @MESA and clicking the Invite button before selecting your channel. Private channels may not appear until you invite the MESA Slack app.', tokens: false }}",
+                        "markdown_text": "**New Order**\nOrder Number: {{shopify.name}}\nCustomer: {{shopify.customer.first_name}} {{shopify.customer.last_name}}\n\n**Products**\n{% for product in shopify.line_items %}\nProduct: {{product.title}}\n Qty: {{product.quantity}}\n Price: {{product.price}}\n{% for property in product.properties %}\n  {{ property.name }}: {{property.value}}\n{% endfor %}\n {% endfor %}"
+                    }
                 },
                 "local_fields": [],
-                "selected_fields": [
-                    "channel",
-                    "message"
-                ],
+                "selected_fields": [],
                 "on_error": "default",
                 "weight": 0
             }
