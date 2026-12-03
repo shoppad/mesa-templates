@@ -3,7 +3,93 @@
     "name": "Automatically Add Infinite Options Product Details to Airtable",
     "version": "1.0.0",
     "enabled": false,
-    "setup": false,
+    "setup": {
+        "mode": "custom",
+        "fields": [
+            {
+                "key": "create_table_name",
+                "target": "airtable.path.create_table_name",
+                "label": "What do you want to name your table?",
+                "tokens": false,
+                "description": "Give your new table a name."
+            },
+            {
+                "key": "fields",
+                "target": "airtable.setup_fields",
+                "label": "What are your table columns?",
+                "description": "This template will automatically create a new row for every line item in the order. De-select the columns you do not want to include in your table.",
+                "options": [
+                    {
+                        "label": "Order URL",
+                        "value": "Order URL|https://admin.shopify.com/store/{{shopify.myshopifyDomain | replace: \".myshopify.com\", \"\"}}/orders/{{infiniteoptions_order.order.id}}",
+                        "description": "The Shopify admin link to the order."
+                    },
+                    {
+                        "label": "Order Name",
+                        "value": "Order Name|{{infiniteoptions_order.order.name}}",
+                        "description": "The order number."
+                    },
+                    {
+                        "label": "Email",
+                        "value": "Email|{{infiniteoptions_order.order.email}}",
+                        "description": "The email address associated with the order."
+                    },
+                    {
+                        "label": "Shipping Name",
+                        "value": "Shipping Name|{{infiniteoptions_order.order.shipping_address.first_name}} {{infiniteoptions_order.order.shipping_address.last_name}}",
+                        "description": "The first and last name on the shipping address."
+                    },
+                    {
+                        "label": "Address",
+                        "value": "Address|{{infiniteoptions_order.order.shipping_address.address1}}",
+                        "description": "The first line of the shipping address."
+                    },
+                    {
+                        "label": "City",
+                        "value": "City|{{infiniteoptions_order.order.shipping_address.city}}",
+                        "description": "The city of the shipping address."
+                    },
+                    {
+                        "label": "Province",
+                        "value": "Province|{{infiniteoptions_order.order.shipping_address.province}}",
+                        "description": "The province of the shipping address."
+                    },
+                    {
+                        "label": "Zip",
+                        "value": "Zip|{{infiniteoptions_order.order.shipping_address.zip}}",
+                        "description": "The zip code of the shipping address."
+                    },
+                    {
+                        "label": "Country",
+                        "value": "Country|{{infiniteoptions_order.order.shipping_address.country}}",
+                        "description": "The country of the shipping address."
+                    },
+                    {
+                        "label": "Product Name",
+                        "value": "Product Name|{{loop.title}}",
+                        "description": "The line item's product title."
+                    },
+                    {
+                        "label": "Product SKU",
+                        "value": "Product SKU|{{loop.sku}}",
+                        "description": "The line item's SKU."
+                    },
+                    {
+                        "label": "Product Price",
+                        "value": "Product Price|{{loop.price}}",
+                        "description": "The line item's price."
+                    },
+                    {
+                        "label": "infinite_options_1",
+                        "value": "infinite_options_1|{{loop.fields.infinite_options_1}}",
+                        "description": "The value of the line item's first Infinite Options field."
+                    }
+                ],
+                "check_all": true,
+                "type": "checkboxes"
+            }
+        ]
+    },
     "config": {
         "inputs": [
             {
@@ -63,16 +149,21 @@
                 "schema": 4,
                 "trigger_type": "output",
                 "type": "airtable",
-                "version": "v2",
                 "entity": "record",
                 "action": "create",
                 "name": "Add Record",
-                "key": "airtable_record",
+                "version": "v3",
+                "key": "airtable",
+                "operation_id": "create",
                 "metadata": {
+                    "api_endpoint": "post /{base}/{table}",
+                    "trigger_parent_key": "loop",
                     "path": {
-                        "table": "Line Items"
+                        "base": "{{ template | label: 'Select your Airtable base', description: 'Select the Airtable base you want to use. We''ll add a new table to it where your Infinite Options line items will be added.', tokens: false }}",
+                        "table": ""
                     },
                     "body": {
+                        "typecast": false,
                         "fields": {
                             "Order URL": "https://admin.shopify.com/store/{{shopify.myshopifyDomain | replace: \".myshopify.com\", \"\"}}/orders/{{infiniteoptions_order.order.id}}",
                             "Order Name": "{{infiniteoptions_order.order.name}}",
@@ -88,103 +179,10 @@
                             "Product Price": "{{loop.price}}",
                             "infinite_options_1": "{{loop.fields.infinite_options_1}}"
                         }
-                    },
-                    "trigger_parent_key": "loop"
-                },
-                "local_fields": [
-                    {
-                        "key": "body",
-                        "type": "object",
-                        "fields": [
-                            {
-                                "key": "fields",
-                                "type": "object",
-                                "fields": [
-                                    {
-                                        "key": "Order URL",
-                                        "label": "Order URL",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "Order Name",
-                                        "label": "Order Name",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "Email",
-                                        "label": "Email",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "Shipping Name",
-                                        "label": "Shipping Name",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "Address",
-                                        "label": "Address",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "City",
-                                        "label": "City",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "Province",
-                                        "label": "Province",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "Zip",
-                                        "label": "Zip",
-                                        "type": "text",
-                                        "source": "airtable",
-                                        "data_type": "number"
-                                    },
-                                    {
-                                        "key": "Country",
-                                        "label": "Country",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "Product Name",
-                                        "label": "Product Name",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "Product SKU",
-                                        "label": "Product SKU",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    },
-                                    {
-                                        "key": "Product Price",
-                                        "label": "Product Price",
-                                        "type": "text",
-                                        "source": "airtable",
-                                        "data_type": "number"
-                                    },
-                                    {
-                                        "key": "infinite_options_1",
-                                        "label": "infinite_options_1",
-                                        "type": "text",
-                                        "source": "airtable"
-                                    }
-                                ]
-                            }
-                        ]
                     }
-                ],
+                },
+                "local_fields": [],
+                "selected_fields": [],
                 "on_error": "default",
                 "weight": 2
             },

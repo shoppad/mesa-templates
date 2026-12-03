@@ -78,7 +78,9 @@
                     "api_endpoint": "post /graphql/customerTags/add",
                     "body": {
                         "id": "{{shopify_order.customer.id}}",
-                        "tags": "{{ template | label: 'What tag should we use?', description: '', default: 'VIP', tokens: false }}"
+                        "tags": [
+                            "{{ template | label: 'What tag should we use?', default: 'VIP', type: 'string', tokens: false }}"
+                        ]
                     }
                 },
                 "local_fields": [],

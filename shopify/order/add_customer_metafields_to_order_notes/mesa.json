@@ -36,7 +36,7 @@
                     "api_endpoint": "post /graphql/metafield/list",
                     "body": {
                         "ownerId": "{{shopify.customer.id}}",
-                        "ownerType": "Customer"
+                        "ownerType": "CUSTOMER"
                     }
                 },
                 "local_fields": [],

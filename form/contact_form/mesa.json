@@ -75,34 +75,53 @@
                 "weight": 0
             },
             {
-                "schema": 2,
+                "schema": 5,
                 "trigger_type": "output",
                 "type": "email",
-                "version": "v1",
-                "is_premium": true,
-                "name": "Email",
-                "key": "email",
+                "name": "Send Email",
+                "version": "v2",
+                "key": "email_1",
+                "operation_id": "\/send-email",
                 "metadata": {
-                    "to": "{{shopify.email}}",
-                    "subject": "New Contact Form Submission",
-                    "message": "Name: {{form.name}}\nEmail: {{form.email}}\nCompany: {{form.company}}\nMessage:\n{{form.message}}",
-                    "from": "{{form.email}}"
+                    "api_endpoint": "post \/send-email",
+                    "body": {
+                        "to": "{{shopify.email}}",
+                        "subject": "New Contact Form Submission",
+                        "message": "<p>Name: {{form.name}}<\/p><p>Email: {{form.email}}<\/p><p>Company: {{form.company}}<\/p><p>Message:<\/p><p>{{form.message}}<\/p>",
+                        "advanced_options": {
+                            "from": "{{form.email}}"
+                        }
+                    }
                 },
                 "local_fields": [],
+                "selected_fields": [
+                    "body.advanced_options.from",
+                    "body.advanced_options",
+                    "body"
+                ],
                 "on_error": "default",
                 "weight": 1
             },
             {
-                "schema": 2,
+                "schema": 4,
                 "trigger_type": "output",
                 "type": "slack",
-                "version": "v2",
+                "entity": "message",
+                "action": "create",
                 "name": "Send Message",
-                "key": "slack",
+                "version": "v3",
+                "key": "slack_1",
+                "operation_id": "slack",
                 "metadata": {
-                    "message": "**New Contact Form Submission**\nName: {{form.name}}\nEmail: {{form.email}}\nCompany: {{form.company}}\nMessage:\n{{form.message}}"
+                    "api_endpoint": "post \/api\/chat.postMessage",
+                    "body": {
+                        "markdown_text": "**New Contact Form Submission**\nName: {{form.name}}\nEmail: {{form.email}}\nCompany: {{form.company}}\nMessage:\n{{form.message}}"
+                    }
                 },
                 "local_fields": [],
+                "selected_fields": [
+                    "body"
+                ],
                 "on_error": "default",
                 "weight": 2
             }

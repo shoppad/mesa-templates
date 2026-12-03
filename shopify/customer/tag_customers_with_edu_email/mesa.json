@@ -52,7 +52,9 @@
                     "api_endpoint": "post /graphql/customerTags/add",
                     "body": {
                         "id": "{{shopify_order.customer.id}}",
-                        "tags": "{{ template | label: 'What tag would you like to add to the customer?',  default: 'education', tokens: false }}"
+                        "tags": [
+                            "{{ template | label: 'What tag would you like to add to the customer?', default: 'education', type: 'string', tokens: false }}"
+                        ]
                     }
                 },
                 "local_fields": [],

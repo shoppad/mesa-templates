@@ -41,19 +41,23 @@
                 "weight": 0
             },
             {
-                "schema": 2,
+                "schema": 5,
                 "trigger_type": "output",
                 "type": "email",
-                "version": "v1",
-                "is_premium": true,
-                "name": "Email",
+                "name": "Send Email",
+                "version": "v2",
                 "key": "email",
+                "operation_id": "/send-email",
                 "metadata": {
-                    "to": "{{ template | label: 'What email address should receive this notification?', tokens: false, type: 'email' }}",
-                    "subject": "New Infinite Options Order {{infiniteoptions_order.order.order_number}}",
-                    "message": "Order Number: {{infiniteoptions_order.order.order_number}}\nAdmin Order URL: https://admin.shopify.com/store/{{shopify.myshopifyDomain | replace: \".myshopify.com\", \"\"}}/orders/{{infiniteoptions_order.order.id}}"
+                    "api_endpoint": "post /send-email",
+                    "body": {
+                        "to": "{{ template | label: 'What email address should receive this notification?', tokens: false, type: 'email' }}",
+                        "subject": "New Infinite Options Order {{infiniteoptions_order.order.order_number}}",
+                        "message": "<p>Order Number: {{infiniteoptions_order.order.order_number}}</p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"text-blue-600 underline\" href=\"https://admin.shopify.com/store/{{shopify.myshopifyDomain | replace: &quot;.myshopify.com&quot;, &quot;&quot;}}/orders/{{infiniteoptions_order.order.id}}\">View order in Shopify</a></p>"
+                    }
                 },
                 "local_fields": [],
+                "selected_fields": [],
                 "on_error": "default",
                 "weight": 1
             }

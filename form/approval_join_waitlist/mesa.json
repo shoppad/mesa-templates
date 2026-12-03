@@ -98,19 +98,23 @@
                 "weight": 2
             },
             {
-                "schema": 2,
+                "schema": 5,
                 "trigger_type": "output",
                 "type": "email",
-                "version": "v1",
-                "is_premium": true,
-                "name": "Email",
+                "name": "Send Email",
+                "version": "v2",
                 "key": "email",
+                "operation_id": "\/send-email",
                 "metadata": {
-                    "to": "{{form.email}}",
-                    "subject": "{{shopify_product.title}} is available now!",
-                    "message": "Hey there, \n\nThanks for signing up on our waitlist! {{shopify_product.title}} has become available. Get it while stock lasts: https://{{shopify.myshopifyDomain}}/products/{{shopify_product.handle}}"
+                    "api_endpoint": "post \/send-email",
+                    "body": {
+                        "to": "{{form.email}}",
+                        "subject": "{{shopify_1.title}} is available now!",
+                        "message": "<p>Hey there,<\/p><p>Thanks for signing up on our waitlist! {{shopify_1.title}} has become available. Get it while stock lasts: https:\/\/{{shopify.myshopify_domain}}\/products\/{{shopify_1.handle}}<\/p>"
+                    }
                 },
                 "local_fields": [],
+                "selected_fields": ["body"],
                 "on_error": "default",
                 "weight": 3
             }
