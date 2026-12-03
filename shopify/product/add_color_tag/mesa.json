@@ -1,6 +1,6 @@
 {
     "key": "shopify/product/add_color_tag",
-    "name": "Add a color tag to a product",
+    "name": "Add Color Tags to Shopify Products",
     "version": "2.0.0",
     "enabled": false,
     "setup": true,

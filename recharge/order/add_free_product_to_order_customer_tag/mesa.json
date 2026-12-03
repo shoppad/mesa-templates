@@ -1,6 +1,6 @@
 {
     "key": "recharge/order/add_free_product_to_order_customer_tag",
-    "name": "Automatically Add Free Product to Upcoming Recharge Order on Customer Tag",
+    "name": "Add Free Product to Upcoming Recharge Order on Customer Tag",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,
@@ -21,9 +21,7 @@
                     "includeFields": []
                 },
                 "local_fields": [],
-                "selected_fields": [
-                    "frequency"
-                ],
+                "selected_fields": ["frequency"],
                 "on_error": "default",
                 "weight": 0
             }
@@ -46,11 +44,7 @@
                     }
                 },
                 "local_fields": [],
-                "selected_fields": [
-                    "id",
-                    "body",
-                    "body.id"
-                ],
+                "selected_fields": ["id", "body", "body.id"],
                 "on_error": "default",
                 "weight": 0
             },
@@ -98,9 +92,7 @@
                     "parameters": "external_customer_id={{shopify.id}}"
                 },
                 "local_fields": [],
-                "selected_fields": [
-                    "parameters"
-                ],
+                "selected_fields": ["parameters"],
                 "on_error": "default",
                 "weight": 2
             },
@@ -118,9 +110,7 @@
                     "parameters": "customer_id={{recharge.0.id}}"
                 },
                 "local_fields": [],
-                "selected_fields": [
-                    "parameters"
-                ],
+                "selected_fields": ["parameters"],
                 "on_error": "default",
                 "weight": 3
             },

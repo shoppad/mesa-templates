@@ -1,6 +1,6 @@
 {
     "key": "shopify/product/create_facebook_product",
-    "name": "Automatically Create Facebook Catalog Product from Tagged Shopify Product",
+    "name": "Create Facebook Catalog Product from Tagged Shopify Product",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,

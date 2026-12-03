@@ -1,6 +1,6 @@
 {
-    "key": "add_shopify_customer_tag",
-    "name": "Automatically Tag Shopify Customers Who Purchase Subscriptions",
+    "key": "recharge/order/add_shopify_customer_tag",
+    "name": "Tag Shopify Customers Who Purchase Subscriptions",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,
@@ -58,11 +58,7 @@
                     }
                 },
                 "local_fields": [],
-                "selected_fields": [
-                    "id",
-                    "body",
-                    "body.id"
-                ],
+                "selected_fields": ["id", "body", "body.id"],
                 "on_error": "default",
                 "weight": 1
             },

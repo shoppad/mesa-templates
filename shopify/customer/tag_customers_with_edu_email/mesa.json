@@ -1,6 +1,6 @@
 {
     "key": "shopify/customer/tag_customers_with_edu_email",
-    "name": "Add an educational discount tag to a customer",
+    "name": "Add \"Education\" Tag to Shopify Customers with .edu Email Addresses",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,

@@ -1,6 +1,6 @@
 {
     "key": "tracktor/order/automatic_custom_status",
-    "name": "Update tracking to a custom status",
+    "name": "Set Custom Tracking Status for Shopify Orders",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,
