@@ -1,16 +1,8 @@
 {
     "key": "shopify/order/send_email_notification_when_order_has_notes",
-    "name": "Receive an email when an order has notes",
+    "name": "Get Email Notifications for Shopify Orders with Notes",
     "version": "1.0.0",
-    "description": "Send email notification when Shopify Order is created and has order notes.",
-    "video": "",
-    "readme": "",
-    "tags": [],
-    "source": "shopify",
-    "destination": "email",
     "enabled": false,
-    "logging": false,
-    "debug": false,
     "setup": true,
     "config": {
         "inputs": [
