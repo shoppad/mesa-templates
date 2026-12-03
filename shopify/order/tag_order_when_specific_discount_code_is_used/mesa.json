@@ -1,6 +1,6 @@
 {
     "key": "shopify/order/tag_order_when_specific_discount_code_is_used",
-    "name": "Tag an order when a specific discount code is applied",
+    "name": "Tag Shopify Orders When Specific Discount Codes Are Applied",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,
@@ -10,10 +10,10 @@
                 "schema": 3,
                 "trigger_type": "input",
                 "type": "shopify",
-                "version": "v1",
                 "entity": "order",
                 "action": "created",
                 "name": "Order Created",
+                "version": "v2",
                 "key": "shopify",
                 "operation_id": "orders_create",
                 "metadata": {
@@ -21,7 +21,7 @@
                     "includeFields": []
                 },
                 "local_fields": [],
-                "selected_fields": [],
+                "selected_fields": ["frequency"],
                 "on_error": "default",
                 "weight": 0
             }
@@ -33,47 +33,77 @@
                 "type": "loop",
                 "entity": "loop",
                 "name": "Loop",
-                "version": "v2",
+                "version": "v3",
                 "key": "loop",
                 "operation_id": "loop_loop",
                 "metadata": {
                     "key": "{{shopify.discount_codes[]}}",
+                    "return": false,
                     "filter": {
                         "a": "{{shopify.discount_codes[].code}}",
                         "comparison": "equals",
-                        "b": "{{ template | label: 'What is the specific discount code customers will use?', tokens: false }}"
+                        "b": "{{ template | label: 'What is the specific discount code customers will use?', tokens: false }}",
+                        "additional": [
+                            {
+                                "operator": "and",
+                                "comparison": "equals"
+                            }
+                        ]
                     }
                 },
                 "local_fields": [],
                 "selected_fields": [
                     "filter.a",
                     "filter.comparison",
-                    "filter.b"
+                    "filter.b",
+                    "filter"
                 ],
                 "on_error": "default",
                 "weight": 0
             },
             {
-                "schema": 3,
+                "schema": 4,
                 "trigger_type": "output",
                 "type": "shopify",
-                "version": "v1",
                 "entity": "order",
-                "action": "tag_add",
-                "name": "Order Add Tag",
+                "action": "add",
+                "name": "Add Order Tags",
+                "version": "v2",
                 "key": "shopify_1",
-                "operation_id": "post_mesa_orders_order_id_tag",
+                "operation_id": "orderTagsAdd",
                 "metadata": {
-                    "api_endpoint": "post mesa/orders/{{order_id}}/tag.json",
-                    "order_id": "{{shopify.id}}",
+                    "api_endpoint": "post \/graphql\/orderTags\/add",
                     "body": {
-                        "tag": "{{ template | label: 'What is the tag that will be added to orders?', tokens: false }}"
-                    }
+                        "id": "{{shopify.id}}",
+                        "tags": [
+                            "{{ template | label: 'What is the tag that will be added to orders?', tokens: false }}"
+                        ]
+                    },
+                    "trigger_parent_key": "loop"
+                },
+                "local_fields": [],
+                "selected_fields": ["body"],
+                "on_error": "default",
+                "weight": 1
+            },
+            {
+                "schema": 5.1,
+                "trigger_type": "output",
+                "type": "loop",
+                "entity": "end",
+                "name": "Loop End",
+                "version": "v3",
+                "key": "loop_1",
+                "operation_id": "loop_end",
+                "metadata": {
+                    "trigger_manager_key": "loop",
+                    "trigger_parent_key": "loop",
+                    "return": false
                 },
                 "local_fields": [],
                 "selected_fields": [],
                 "on_error": "default",
-                "weight": 1
+                "weight": 2
             }
         ]
     }
