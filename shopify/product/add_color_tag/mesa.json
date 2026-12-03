@@ -2,15 +2,7 @@
     "key": "shopify/product/add_color_tag",
     "name": "Add a color tag to a product",
     "version": "2.0.0",
-    "description": "Color coding has never been easier! This template adds color tags directly to your Shopify product information each time the product is created or updated. Easily classify and sort your products through this popular organization method.",
-    "video": "",
-    "tags": [],
-    "source": "",
-    "destination": "",
-    "seconds": 60,
     "enabled": false,
-    "logging": true,
-    "debug": false,
     "setup": true,
     "config": {
         "inputs": [
@@ -18,7 +10,7 @@
                 "schema": 3,
                 "trigger_type": "input",
                 "type": "shopify",
-                "version": "v1",
+                "version": "v2",
                 "entity": "product",
                 "action": "created",
                 "name": "Product Created",
@@ -30,21 +22,33 @@
                 "weight": 0
             }
         ],
+        "storage": [],
         "outputs": [
             {
                 "schema": 3,
                 "trigger_type": "output",
                 "type": "shopify",
-                "version": "v1",
                 "entity": "product",
-                "action": "retrieve",
-                "name": "Retrieve Product",
+                "action": "create",
+                "name": "Retrieve Product Images",
+                "version": "v2",
                 "key": "shopify_3",
-                "operation_id": "get_products_product_id",
+                "operation_id": "productImageRetrieve",
                 "metadata": {
-                    "product_id": "{{shopify.id}}"
+                    "api_endpoint": "post /graphql/product/imageRetrieve",
+                    "body": {
+                        "productId": "{{shopify.id}}",
+                        "first": 1
+                    }
                 },
                 "local_fields": [],
+                "selected_fields": [
+                    "productId",
+                    "first",
+                    "body",
+                    "body.productId",
+                    "body.first"
+                ],
                 "on_error": "default",
                 "weight": 0
             },
@@ -61,7 +65,7 @@
                     "additional": [
                         {
                             "operator": "and",
-                            "a": "{{shopify_3.images[0].src}}",
+                            "a": "{{shopify_3.images[0].url}}",
                             "comparison": "is not empty"
                         }
                     ]
@@ -80,7 +84,7 @@
                 "key": "image",
                 "operation_id": "colors_identify",
                 "metadata": {
-                    "image_url": "{{shopify_3.images[0].src}}"
+                    "image_url": "{{shopify_3.images[0].url}}"
                 },
                 "local_fields": [],
                 "on_error": "default",
@@ -90,23 +94,30 @@
                 "schema": 3,
                 "trigger_type": "output",
                 "type": "shopify",
-                "version": "v1",
                 "entity": "product",
-                "action": "tag_add",
+                "action": "add",
                 "name": "Product Add Tag",
+                "version": "v2",
                 "key": "shopify_1",
-                "operation_id": "post_mesa_products_product_id_tag",
+                "operation_id": "productTagsAdd",
                 "metadata": {
-                    "product_id": "{{shopify.id}}",
+                    "api_endpoint": "post /graphql/productTags/add",
                     "body": {
-                        "tag": "Color: {{ image.colors | join: \", Color: \" }}"
+                        "id": "{{shopify.id}}",
+                        "tags": "Color: {{ image.colors | join: \", Color: \" }}"
                     }
                 },
                 "local_fields": [],
+                "selected_fields": [
+                    "id",
+                    "tags",
+                    "body",
+                    "body.id",
+                    "body.tags"
+                ],
                 "on_error": "default",
                 "weight": 3
             }
-        ],
-        "storage": []
+        ]
     }
 }
