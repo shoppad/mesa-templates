@@ -41,12 +41,12 @@
                     },
                     {
                         "label": "Total Cart Price",
-                        "value": "Total Cart Price|{{loop.totalPriceSet.shopMoney.amount}}",
+                        "value": "Total Cart Price|{{loop.totalPriceSet}}",
                         "description": "The total price of the abandoned cart."
                     },
                     {
                         "label": "Products",
-                        "value": "Products|{% for line_item in loop.lineItems.nodes %} - {{line_item.title}} {% endfor %}",
+                        "value": "Products|{% for line_item in loop.lineItems %} - {{line_item.title}} {% endfor %}",
                         "description": "The products included in the abandoned cart."
                     },
                     {
@@ -83,26 +83,26 @@
                 "schema": 3,
                 "trigger_type": "output",
                 "type": "shopify",
-                "entity": "graphql",
-                "action": "create",
+                "entity": "abandonedcheckout",
+                "action": "list",
                 "name": "Get List of Abandoned Checkouts",
                 "version": "v2",
                 "key": "shopify",
-                "operation_id": "graphqlQuery",
+                "operation_id": "abandonedCheckouts",
                 "metadata": {
-                    "api_endpoint": "post /graphql/graphql/query",
+                    "api_endpoint": "get /graphql/abandonedCheckouts",
                     "body": {
-                        "query": "query AbandonedCheckouts($query: String) {\n  abandonedCheckouts(first: 250, query: $query) {\n    nodes {\n      id\n      name\n      completedAt\n      abandonedCheckoutUrl\n      totalPriceSet {\n        shopMoney {\n          amount\n        }\n      }\n      customer {\n        firstName\n        lastName\n        defaultPhoneNumber {\n          phoneNumber\n        }\n      }\n      lineItems(first: 50) {\n        nodes {\n          title\n        }\n      }\n    }\n  }\n}",
-                        "variables": "{\"query\": \"created_at:>'{{'now' | date: '%Y-%m-%dT%H:%M:%S%z' | subtract_time: 1, 'hours' | date: '%Y-%m-%dT%H:%M:%S%z'}}'\"}"
+                        "limit": 250,
+                        "created_at_min": "{{\"now\" | date: \"%Y-%m-%dT%H:%M:%S%z\" | subtract_time: 1, \"hours\" | date: \"%Y-%m-%dT%H:%M:%S%z\"}}"
                     }
                 },
                 "local_fields": [],
                 "selected_fields": [
-                    "query",
-                    "variables",
+                    "limit",
+                    "created_at_min",
                     "body",
-                    "body.query",
-                    "body.variables"
+                    "body.limit",
+                    "body.created_at_min"
                 ],
                 "on_error": "default",
                 "weight": 0
@@ -114,7 +114,7 @@
                 "name": "Filter: Check for abandoned carts",
                 "key": "filter",
                 "metadata": {
-                    "a": "{{shopify.abandonedCheckouts.nodes[0].id}}",
+                    "a": "{{shopify}}",
                     "comparison": "is not empty"
                 },
                 "local_fields": [],
@@ -131,7 +131,7 @@
                 "name": "Loop",
                 "key": "loop",
                 "metadata": {
-                    "key": "{{shopify.abandonedCheckouts.nodes}}"
+                    "key": "{{shopify}}"
                 },
                 "local_fields": [],
                 "on_error": "default",
