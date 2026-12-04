@@ -37,18 +37,11 @@
                 "key": "loop",
                 "operation_id": "loop_loop",
                 "metadata": {
-                    "key": "{{shopify.line_items[]}}",
-                    "filter": {
-                        "comparison": "equals"
-                    }
+                    "key": "{{shopify.line_items[]}}"
                 },
                 "local_fields": [],
                 "selected_fields": [
-                    "key",
-                    "filter",
-                    "filter.a",
-                    "filter.comparison",
-                    "filter.b"
+                    "key"
                 ],
                 "on_error": "default",
                 "weight": 0
