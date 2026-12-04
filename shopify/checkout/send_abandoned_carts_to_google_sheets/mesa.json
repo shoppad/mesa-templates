@@ -21,7 +21,7 @@
                 "options": [
                     {
                         "label": "Abandoned Cart ID",
-                        "value": "Abandoned Cart ID|{{loop.id}}",
+                        "value": "Abandoned Cart ID|{{loop.id | split: '/' | last}}",
                         "description": "The ID of the abandoned cart."
                     },
                     {
