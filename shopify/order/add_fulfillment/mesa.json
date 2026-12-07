@@ -10,7 +10,7 @@
                 "schema": 3,
                 "trigger_type": "input",
                 "type": "shopify",
-                "version": "v1",
+                "version": "v2",
                 "entity": "order",
                 "action": "created",
                 "name": "Order Created",
@@ -61,47 +61,39 @@
                 "schema": 3,
                 "trigger_type": "output",
                 "type": "shopify",
-                "version": "v1",
-                "entity": "order_fulfillment",
-                "action": "custom_create",
+                "entity": "order",
+                "action": "create",
                 "name": "Create Order Fulfillment",
+                "version": "v2",
                 "key": "shopify_order_fulfillment",
                 "operation_id": "post_mesa_orders_order_id_fulfillments",
                 "metadata": {
-                    "api_endpoint": "post mesa/orders/{{order_id}}/fulfillments.json",
-                    "order_id": "{{shopify_order.id}}",
+                    "api_endpoint": "post /graphql/order/fulfillmentCreate",
                     "body": {
-                        "location_id": "{{ template | label: 'To which location should we assign the order fulfillment?', description: '', tokens: false }}",
-                        "line_items": [
+                        "id": "{{shopify_order.id}}",
+                        "locationId": "{{ template | label: 'To which location should we assign the order fulfillment?', description: '', tokens: false }}",
+                        "lineItems": [
                             {
                                 "id": "{{loop.id}}",
-                                "variant_id": "{{loop.variant_id}}",
                                 "quantity": "{{loop.quantity}}"
                             }
                         ],
-                        "notify_customer": "false"
+                        "notifyCustomer": false
                     }
                 },
-                "local_fields": [
-                    {
-                        "key": "body",
-                        "fields": [
-                            {
-                                "key": "line_items",
-                                "fields": [
-                                    {
-                                        "key": "applied_discount",
-                                        "fields": []
-                                    }
-                                ]
-                            },
-                            {
-                                "key": "notify_customer",
-                                "type": "custom",
-                                "allow_custom_fields": false
-                            }
-                        ]
-                    }
+                "local_fields": [],
+                "selected_fields": [
+                    "id",
+                    "locationId",
+                    "lineItems",
+                    "notifyCustomer",
+                    "body",
+                    "body.id",
+                    "body.locationId",
+                    "body.lineItems",
+                    "body.lineItems[].id",
+                    "body.lineItems[].quantity",
+                    "body.notifyCustomer"
                 ],
                 "on_error": "default",
                 "weight": 2
