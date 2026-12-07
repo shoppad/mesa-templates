@@ -1,6 +1,6 @@
 {
     "key": "schedule/update_product_price_if_competition_price_is_lower",
-    "name": "Update the Product Price when a Competitor's Price Drops Below Yours",
+    "name": "Get Slack Alerts When Competitor Prices Drop Below Yours",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,

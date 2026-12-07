@@ -1,6 +1,6 @@
 {
     "key": "infiniteoptions/order/save_product_options_to_shopify_order_notes",
-    "name": "Save Infinite Options Selections to Shopify Order Notes",
+    "name": "Save Product Customizations to Shopify Order Notes",
     "version": "1.0.0",
     "enabled": false,
     "setup": true,
